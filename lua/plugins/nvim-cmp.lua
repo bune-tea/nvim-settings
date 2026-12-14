@@ -20,10 +20,14 @@ return {
           end,
         },
         mapping = cmp.mapping.preset.insert({
-          ["<C-k>"] = cmp.mapping.select_prev_item(), -- 候補を上に移動
-          ["<C-j>"] = cmp.mapping.select_next_item(), -- 候補を下に移動
+          ["<C-p>"] = cmp.mapping.select_prev_item(), -- 候補を上に移動
+          ["<C-n>"] = cmp.mapping.select_next_item(), -- 候補を下に移動
+          ["<C-y>"] = cmp.mapping.confirm({ select = false }), -- Enterで確定
+          ["<C-e>"] = cmp.mapping.abort(), -- 補完をキャンセルして閉じる
+          ["<CR>"] = cmp.mapping(function(fallback)
+            fallback() -- 補完メニューが出ていても常に通常の改行を行う
+          end, { "i", "s" }),
           ["<C-Space>"] = cmp.mapping.complete(),     -- 補完メニューを出す
-          ["<CR>"] = cmp.mapping.confirm({ select = true }), -- Enterで確定
         }),
         sources = cmp.config.sources({
           { name = "nvim_lsp" }, -- LSPからの候補
